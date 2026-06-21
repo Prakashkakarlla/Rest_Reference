@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-rest-reference
+  datasource:
+    url: jdbc:h2:mem:refdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jackson:
+    # Principle #3: one consistent naming strategy everywhere.
+    property-naming-strategy: LOWER_CAMEL_CASE
+    default-property-inclusion: non_null
+
+# Principle #6: the JWT signing secret lives server-side, never in the client.
+security:
+  jwt:
+    secret: ${JWT_SECRET:Y2hhbmdlLW1lLXRoaXMtaXMtYS1kZW1vLXNlY3JldC1rZXktMzJieXRlcyE=}
+    expiration-minutes: 60
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
